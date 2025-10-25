@@ -14,6 +14,17 @@ public class Main {
         for (Car car : toyotaCars) {
             System.out.println("ID: " + car.getId() + ", Марка: " + car.getMarka() + ", Модель: " + car.getModel());
         }
+        // Тестируем метод getCarByBrendAndYearOperational
+        System.out.println("\nМашины марки 'Toyota', эксплуатируемые дольше 3 лет:");
+        Car[] oldToyotas = getCarByBrendAndYearOperational(cars, "Toyota", 3);
+        if (oldToyotas.length == 0) {
+        System.out.println("Нет таких машин.");
+        } else {
+            for (Car car : oldToyotas) {
+                int age = 2025 - car.getYear();
+                System.out.println("ID: " + car.getId() + ", Марка: " + car.getMarka() + ", Год выпуска: " + car.getYear() + " (возраст: " + age + " лет)");
+            }
+        }
 
         System.out.println("\nМашины марки 'Mercedes' (не должно быть):");
         Car[] mercedesCars = getCarByBrend(cars, "Mercedes");
@@ -49,4 +60,39 @@ public class Main {
 
         return result;
     }
+    public static Car[] getCarByBrendAndYearOperational(Car[] cars, String brend, int years) {
+    if (cars == null || cars.length == 0) {
+        return new Car[0];
+    }
+
+    // Получаем текущий год (для упрощения используем 2025)
+    int currentYear = 2025; // Можно заменить на Calendar.getInstance().get(Calendar.YEAR)
+
+    // Считаем количество подходящих машин
+    int count = 0;
+    for (Car car : cars) {
+        if (car.getMarka().equals(brend)) {
+            int age = currentYear - car.getYear();
+            if (age > years) {
+                count++;
+            }
+        }
+    }
+
+    // Создаём массив результата
+    Car[] result = new Car[count];
+    int index = 0;
+
+    // Заполняем результат
+    for (Car car : cars) {
+        if (car.getMarka().equals(brend)) {
+            int age = currentYear - car.getYear();
+            if (age > years) {
+                result[index++] = car;
+            }
+        }
+    }
+
+    return result;
+}
 }
